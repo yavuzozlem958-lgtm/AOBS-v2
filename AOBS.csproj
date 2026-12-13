@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{8B4E3E6F-9A11-4E5D-B8A2-1C2D3E4F5A6B}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <StartupObject>AOBS.Program</StartupObject>
+    <RootNamespace>AOBS</RootNamespace>
+    <AssemblyName>AOBS</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Models\AktifOturum.cs" />
+    <Compile Include="Models\BagilEsikSatiri.cs" />
+    <Compile Include="Models\Kullanici.cs" />
+    <Compile Include="Models\Yonetici.cs" />
+    <Compile Include="Models\Ders.cs" />
+    <Compile Include="Models\DersKaydi.cs" />
+    <Compile Include="Models\Donem.cs" />
+    <Compile Include="Models\HarfNotuTanimi.cs" />
+    <Compile Include="Models\Kisi.cs" />
+    <Compile Include="Models\MezuniyetDurumu.cs" />
+    <Compile Include="Models\NotKaydi.cs" />
+    <Compile Include="Models\Ogrenci.cs" />
+    <Compile Include="Models\TranskriptSatiri.cs" />
+    <Compile Include="Program.cs" />
+    <Compile Include="Services\DegerlendirmeYontemi.cs" />
+    <Compile Include="Services\GirisServisi.cs" />
+    <Compile Include="Services\SifreYardimcisi.cs" />
+    <Compile Include="Services\KrediKontrolServisi.cs" />
+    <Compile Include="Services\MezuniyetDenetimServisi.cs" />
+    <Compile Include="Services\NotHesaplamaServisi.cs" />
+    <Compile Include="Services\OrtalamaVeTranskriptServisi.cs" />
+    <Compile Include="Veritabani\DersKayitVeriErisim.cs" />
+    <Compile Include="Veritabani\KullaniciVeriErisim.cs" />
+    <Compile Include="Veritabani\DersVeriErisim.cs" />
+    <Compile Include="Veritabani\NotVeriErisim.cs" />
+    <Compile Include="Veritabani\OgrenciVeriErisim.cs" />
+    <Compile Include="Veritabani\VeritabaniBaglantisi.cs" />
+    <Compile Include="Veritabani\YonetmelikVeriErisim.cs" />
+    <Compile Include="Forms\TemaYardimcisi.cs" />
+    <Compile Include="Forms\GirisForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\GirisForm.Designer.cs">
+      <DependentUpon>GirisForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\OgrenciPanelForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\OgrenciPanelForm.Designer.cs">
+      <DependentUpon>OgrenciPanelForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\AnaForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\AnaForm.Designer.cs">
+      <DependentUpon>AnaForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\OgrenciYonetimForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\OgrenciYonetimForm.Designer.cs">
+      <DependentUpon>OgrenciYonetimForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\DersYonetimForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\DersYonetimForm.Designer.cs">
+      <DependentUpon>DersYonetimForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\DersKayitForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\DersKayitForm.Designer.cs">
+      <DependentUpon>DersKayitForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\NotGirisForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\NotGirisForm.Designer.cs">
+      <DependentUpon>NotGirisForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\TranskriptVeMezuniyetForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\TranskriptVeMezuniyetForm.Designer.cs">
+      <DependentUpon>TranskriptVeMezuniyetForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\YonetmelikAyarlariForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\YonetmelikAyarlariForm.Designer.cs">
+      <DependentUpon>YonetmelikAyarlariForm.cs</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Forms\AnaForm.resx">
+      <DependentUpon>AnaForm.cs</DependentUpon>
+    </EmbeddedResource>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
